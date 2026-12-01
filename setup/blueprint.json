@@ -1,0 +1,11 @@
+{
+  "landingPage": "/",
+  "steps": [
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+    { "step": "activatePlugin", "pluginPath": "jewel-pricing/jewel-pricing.php" },
+    { "step": "activateTheme", "themeFolderName": "jewel-type" },
+    { "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/" } },
+    { "step": "runPHP", "code": "<?php require '/setup/seed.php';" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; flush_rewrite_rules();" }
+  ]
+}

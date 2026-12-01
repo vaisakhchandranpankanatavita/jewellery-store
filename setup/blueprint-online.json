@@ -1,0 +1,42 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/vaisakhchandranpankanatavita/jewellery-store",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wp-content/plugins/jewel-pricing"
+      },
+      "options": { "activate": true }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/vaisakhchandranpankanatavita/jewellery-store",
+        "ref": "main",
+        "refType": "branch",
+        "path": "wp-content/themes/jewel-type"
+      },
+      "options": { "activate": true }
+    },
+    { "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/" } },
+    {
+      "step": "writeFile",
+      "path": "/setup/seed.php",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/vaisakhchandranpankanatavita/jewellery-store/main/setup/seed.php"
+      }
+    },
+    { "step": "runPHP", "code": "<?php require '/setup/seed.php';" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; flush_rewrite_rules();" }
+  ]
+}

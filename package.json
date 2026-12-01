@@ -1,0 +1,12 @@
+{
+  "name": "jewel-store",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "wp-playground-cli server --port=9400 --login --blueprint=setup/blueprint.json --mount-dir wp-content/plugins/jewel-pricing /wordpress/wp-content/plugins/jewel-pricing --mount-dir wp-content/themes/jewel-type /wordpress/wp-content/themes/jewel-type --mount-dir setup /setup",
+    "test": "wp-playground-cli php --mount-dir . /app -- /app/tests/price-engine-test.php && wp-playground-cli php --mount-dir . /app -- /app/tests/delivery-rules-test.php"
+  },
+  "devDependencies": {
+    "@wp-playground/cli": "^3.1.67"
+  }
+}
