@@ -30,13 +30,13 @@
     { "step": "setSiteOptions", "options": { "permalink_structure": "/%postname%/" } },
     {
       "step": "writeFile",
-      "path": "/setup/seed.php",
+      "path": "/wordpress/jewel-seed.php",
       "data": {
         "resource": "url",
         "url": "https://raw.githubusercontent.com/vaisakhchandranpankanatavita/jewellery-store/main/setup/seed.php"
       }
     },
-    { "step": "runPHP", "code": "<?php require '/setup/seed.php';" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/jewel-seed.php';" },
     { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; flush_rewrite_rules();" }
   ]
 }
