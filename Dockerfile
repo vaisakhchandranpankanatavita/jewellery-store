@@ -30,6 +30,9 @@ COPY wp-content/plugins/jewel-pricing wp-content/plugins/jewel-pricing
 COPY wp-content/themes/jewel-type wp-content/themes/jewel-type
 COPY setup/seed.php /opt/seed.php
 
+# WooCommerce needs more than PHP's default 128 MB while it sets itself up.
+RUN echo "memory_limit=512M" > /usr/local/etc/php/conf.d/zz-memory.ini
+
 # Install the demo store into the SQLite file. The public URL comes from RENDER_EXTERNAL_URL at run time.
 RUN ADMIN_PW="$(head -c 48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 24)" \
  && wp core install --allow-root --url=http://localhost --title="Your Jewellers" \
@@ -40,6 +43,9 @@ RUN ADMIN_PW="$(head -c 48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 
  && wp eval-file /opt/seed.php --allow-root \
  && wp rewrite flush --allow-root \
  && chown -R www-data:www-data /var/www/html
+
+# Keep the running site within the free instance's 512 MB of RAM.
+RUN echo "memory_limit=256M" > /usr/local/etc/php/conf.d/zz-memory.ini
 
 # Render sends traffic to port 10000.
 RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
